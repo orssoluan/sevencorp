@@ -1,1 +1,1372 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Entrega Final | Diagnóstico e Planejamento de Marketing e Vendas - SEVEN CORP PRINT LTDA</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
 
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'Segoe UI', 'Roboto', 'Helvetica', 'Arial', 'sans-serif'],
+                    },
+                    colors: {
+                        seven: {
+                            primary: '#00AEEF',
+                            primaryDark: '#0095CC',
+                            secondary: '#231F20',
+                            heroBg: '#231E20',
+                        },
+                        v4: {
+                            red: '#E50914'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Variáveis de Cores da Identidade Visual & Gráfico de Gantt */
+        :root {
+            --header-h: 4rem;
+            --brand-primary: #231F20;
+            --secondary: #FFFFFF;
+            --primary: #00AEEF;
+            --header-bg: #231F20;
+            --text-main: #231F20;
+            --text-light: #4a4a4a;
+            --bg-container: #FFFFFF;
+            --border-color: #e5e8eb;
+            --cell-bg: #FFFFFF;
+            --topic-bg: #fafafa;
+        }
+
+        @media (min-width: 640px) {
+            :root {
+                --header-h: 5rem;
+            }
+        }
+
+        /* Cada sessão ocupa 1 dobra inteira da tela abaixo do topo fixo */
+        .fold-section {
+            min-height: calc(100vh - var(--header-h));
+            min-height: calc(100dvh - var(--header-h));
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            color: #231F20;
+            overflow-x: hidden;
+        }
+
+        /* Animações suaves de entrada ao rolar a página */
+        .reveal {
+            opacity: 0;
+            transform: translateY(24px);
+            transition: opacity 0.65s cubic-bezier(0.16, 1, 0.3, 1), transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Destaque pulsante na Etapa 5 da Linha do Tempo */
+        @keyframes pulseGlow {
+            0%, 100% {
+                box-shadow: 0 0 0 0 rgba(0, 174, 239, 0.45), 0 15px 35px -5px rgba(0, 174, 239, 0.25);
+            }
+            50% {
+                box-shadow: 0 0 0 10px rgba(0, 174, 239, 0), 0 20px 40px -5px rgba(0, 174, 239, 0.4);
+            }
+        }
+        .highlight-timeline-card {
+            animation: pulseGlow 3s infinite;
+        }
+
+        /* Estilos do Gráfico de Gantt compactado para caber 100% na dobra */
+        .gantt-wrapper {
+            width: 100%;
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+            border-radius: 12px;
+        }
+
+        .gantt-chart {
+            display: grid;
+            grid-template-columns: 310px repeat(6, minmax(100px, 1fr));
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            overflow: hidden;
+            min-width: 940px;
+            background-color: var(--bg-container);
+        }
+
+        .gantt-header {
+            background-color: var(--header-bg);
+            color: var(--secondary);
+            padding: 8px 10px;
+            font-size: 0.85rem;
+            line-height: 1.15;
+            font-weight: 700;
+            text-align: center;
+            border-right: 1px solid rgba(255, 255, 255, 0.15);
+            border-bottom: 3px solid var(--primary);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .gantt-header:last-child { border-right: none; }
+        .gantt-header.topic { text-align: left; }
+
+        .gantt-cell {
+            padding: 2px 10px;
+            border-bottom: 1px solid var(--border-color);
+            border-right: 1px solid var(--border-color);
+            display: flex;
+            align-items: center;
+            min-height: clamp(31px, 3.8vh, 45px);
+            background-color: var(--cell-bg);
+        }
+
+        .gantt-cell:nth-child(7n) { border-right: none; }
+
+        .topic-cell {
+            font-weight: 600;
+            color: var(--text-main);
+            background-color: var(--topic-bg);
+            font-size: 0.84rem;
+            line-height: 1.2;
+        }
+
+        .topic-cell.highlight-contratar {
+            background-color: #eefaff;
+            border-left: 4px solid var(--primary);
+            flex-direction: row;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+        }
+
+        .badge-contratar {
+            display: inline-block;
+            background-color: var(--brand-primary);
+            color: var(--primary);
+            border: 1px solid var(--primary);
+            font-size: 0.62rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.4px;
+            padding: 2px 7px;
+            border-radius: 999px;
+            white-space: nowrap;
+            flex-shrink: 0;
+        }
+
+        .gantt-bar {
+            background-color: var(--primary);
+            height: clamp(20px, 2.5vh, 30px);
+            width: 100%;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            box-shadow: 0 2px 6px rgba(0, 174, 239, 0.30);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .gantt-bar.bar-contratar {
+            background: repeating-linear-gradient(
+                -45deg,
+                var(--primary),
+                var(--primary) 10px,
+                #0095cc 10px,
+                #0095cc 20px
+            );
+            border: 2px solid var(--brand-primary);
+        }
+
+        .gantt-bar:hover {
+            transform: scale(1.03);
+            box-shadow: 0 4px 12px rgba(0, 174, 239, 0.55);
+            background-color: #0095cc;
+        }
+
+        /* Modal do Gantt & Lightbox de Imagens */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background-color: rgba(35, 31, 32, 0.88);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            backdrop-filter: blur(5px);
+        }
+
+        .modal-content {
+            background-color: var(--bg-container);
+            padding: 32px;
+            border-radius: 16px;
+            max-width: 620px;
+            width: 100%;
+            position: relative;
+            box-shadow: 0 15px 45px rgba(0,0,0,0.35);
+            animation: modalFadeIn 0.28s ease;
+        }
+
+        @keyframes modalFadeIn {
+            from { opacity: 0; transform: translateY(-16px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body class="bg-white text-seven-secondary antialiased selection:bg-seven-primary selection:text-white">
+
+    <!-- =====================================================
+         TOPO FIXO COM LOGOTIPOS (Cliente Centralizado + V4 à Direita)
+         ===================================================== -->
+    <header class="sticky top-0 z-50 w-full bg-seven-secondary/95 backdrop-blur-md border-b border-white/10 shadow-md">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 grid grid-cols-3 items-center">
+            <!-- Espaçador Esquerdo para manter o logo do cliente 100% centralizado -->
+            <div class="hidden sm:block"></div>
+
+            <!-- Logotipo do Cliente Centralizado -->
+            <div class="col-span-2 sm:col-span-1 flex justify-start sm:justify-center items-center">
+                <img 
+                    src="https://i.imgur.com/cUe3eEQ.png" 
+                    alt="SEVEN CORP PRINT LTDA" 
+                    referrerpolicy="no-referrer"
+                    class="h-9 sm:h-12 w-auto object-contain"
+                    onerror="if(!this.dataset.jpg){this.dataset.jpg='1';this.src='https://i.imgur.com/cUe3eEQ.jpg';}else{this.src='https://placehold.co/240x70/231F20/FFFFFF?text=SEVEN+CORP';}"
+                >
+            </div>
+
+            <!-- Logotipo V4 Silva Anchieta & Co ao lado direito (em branco) -->
+            <div class="col-span-1 flex justify-end items-center">
+                <img 
+                    src="https://i.imgur.com/jmzaox0.png" 
+                    alt="V4 Silva Anchieta & Co" 
+                    referrerpolicy="no-referrer"
+                    class="h-6 sm:h-8 w-auto object-contain brightness-0 invert"
+                    onerror="if(!this.dataset.jpg){this.dataset.jpg='1';this.src='https://i.imgur.com/jmzaox0.jpg';}else{this.src='https://placehold.co/180x50/231F20/FFFFFF?text=V4+COMPANY';}"
+                >
+            </div>
+        </div>
+    </header>
+
+    <!-- =====================================================
+         SESSÃO 1: HERO COM ANIMAÇÃO DE REDE NO FUNDO (#231E20)
+         ===================================================== -->
+    <section id="hero-section" class="fold-section relative w-full items-center overflow-hidden bg-seven-heroBg">
+        <!-- Canvas da animação de partículas -->
+        <canvas id="hero-canvas" class="absolute inset-0 w-full h-full block"></canvas>
+
+        <!-- Conteúdo Sobreposto -->
+        <div class="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center py-12 pointer-events-none">
+            <div class="inline-flex items-center gap-2 px-5 py-2 rounded-full bg-seven-primary/15 border border-seven-primary/40 text-seven-primary font-bold uppercase tracking-widest text-xs sm:text-sm mb-6 shadow-lg">
+                <i data-lucide="award" class="w-4 h-4"></i>
+                <span>Entrega Final</span>
+            </div>
+            <h1 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold text-white tracking-tight leading-tight">
+                Diagnóstico e Planejamento de Marketing e Vendas
+            </h1>
+            <div class="mt-8 w-24 h-1.5 bg-seven-primary mx-auto rounded-full"></div>
+        </div>
+    </section>
+
+    <!-- =====================================================
+         SESSÃO 2: ETAPAS DE ESTUDO DESSE PROJETO (LINHA DO TEMPO VISUAL)
+         Fundo: Branco (#FFFFFF)
+         ===================================================== -->
+    <section class="fold-section w-full py-10 lg:py-12 bg-white">
+        <div class="max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 reveal">
+            <div class="text-center mb-10 lg:mb-14">
+                <div class="inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-seven-primary/10 text-seven-primary mb-4">
+                    <i data-lucide="git-commit-horizontal" class="w-7 h-7"></i>
+                </div>
+                <h2 class="text-2xl sm:text-4xl font-extrabold text-seven-secondary tracking-tight uppercase">
+                    ETAPAS DE ESTUDO DESSE PROJETO
+                </h2>
+            </div>
+
+            <!-- Linha do Tempo Visual Responsiva -->
+            <div class="relative">
+                <!-- Linha Conectora Desktop -->
+                <div class="hidden lg:block absolute top-1/2 left-6 right-6 h-1 bg-gray-200 -translate-y-1/2 z-0 rounded-full">
+                    <div class="h-full w-full bg-gradient-to-r from-seven-secondary via-seven-primary to-seven-primary rounded-full"></div>
+                </div>
+
+                <!-- Linha Conectora Mobile -->
+                <div class="lg:hidden absolute top-6 bottom-6 left-8 w-1 bg-gradient-to-b from-seven-secondary to-seven-primary z-0 rounded-full"></div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-5 gap-6 lg:gap-5 relative z-10 items-stretch">
+                    <!-- Etapa 1 -->
+                    <div class="relative flex lg:flex-col items-start lg:items-center gap-4 bg-gray-50 border border-gray-200 rounded-2xl p-6 transition-all duration-300 hover:-translate-y-1 hover:shadow-md">
+                        <div class="w-12 h-12 shrink-0 rounded-xl bg-seven-secondary text-white flex items-center justify-center font-bold shadow-md">
+                            <i data-lucide="rocket" class="w-5 h-5 text-seven-primary"></i>
+                        </div>
+                        <div class="lg:text-center">
+                            <p class="text-base font-bold text-seven-secondary leading-snug">
+                                Semana 1: Kick-Off e Oferta Principal
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Etapa 2 -->
+                    <div class="relative flex lg:flex-col items-start lg:items-center gap-4 bg-gray-50 border border-gray-200 rounded-2xl p-6 transition-all duration-300 hover:-translate-y-1 hover:shadow-md">
+                        <div class="w-12 h-12 shrink-0 rounded-xl bg-seven-secondary text-white flex items-center justify-center font-bold shadow-md">
+                            <i data-lucide="compass" class="w-5 h-5 text-seven-primary"></i>
+                        </div>
+                        <div class="lg:text-center">
+                            <p class="text-base font-bold text-seven-secondary leading-snug">
+                                Semana 2: Pesquisa de Mercado &amp; Posicionamento
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Etapa 3 -->
+                    <div class="relative flex lg:flex-col items-start lg:items-center gap-4 bg-gray-50 border border-gray-200 rounded-2xl p-6 transition-all duration-300 hover:-translate-y-1 hover:shadow-md">
+                        <div class="w-12 h-12 shrink-0 rounded-xl bg-seven-secondary text-white flex items-center justify-center font-bold shadow-md">
+                            <i data-lucide="megaphone" class="w-5 h-5 text-seven-primary"></i>
+                        </div>
+                        <div class="lg:text-center">
+                            <p class="text-base font-bold text-seven-secondary leading-snug">
+                                Semana 3: Diagnóstico de Marketing
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Etapa 4 -->
+                    <div class="relative flex lg:flex-col items-start lg:items-center gap-4 bg-gray-50 border border-gray-200 rounded-2xl p-6 transition-all duration-300 hover:-translate-y-1 hover:shadow-md">
+                        <div class="w-12 h-12 shrink-0 rounded-xl bg-seven-secondary text-white flex items-center justify-center font-bold shadow-md">
+                            <i data-lucide="briefcase" class="w-5 h-5 text-seven-primary"></i>
+                        </div>
+                        <div class="lg:text-center">
+                            <p class="text-base font-bold text-seven-secondary leading-snug">
+                                Semana 4: Diagnóstico de Comercial
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Etapa 5: DESTAQUE ESPECIAL -->
+                    <div class="relative flex lg:flex-col items-start lg:items-center gap-4 bg-seven-secondary text-white border-2 border-seven-primary rounded-2xl p-6 lg:scale-105 highlight-timeline-card transition-all duration-300">
+                        <div class="w-14 h-14 shrink-0 rounded-2xl bg-seven-primary text-seven-secondary flex items-center justify-center font-extrabold shadow-lg">
+                            <i data-lucide="star" class="w-7 h-7 fill-current"></i>
+                        </div>
+                        <div class="lg:text-center">
+                            <p class="text-lg font-extrabold text-seven-primary leading-snug">
+                                Semana 5: Plano de Marketing e Vendas
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- =====================================================
+         SESSÃO 3: NOSSO NORTE
+         Fundo: Secundária Escura (#231F20)
+         ===================================================== -->
+    <section class="fold-section w-full py-10 lg:py-12 bg-seven-secondary text-white relative overflow-hidden">
+        <div class="max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 relative z-10 reveal">
+            <div class="bg-white/5 border border-white/10 rounded-3xl p-8 sm:p-12 lg:p-16 backdrop-blur-sm">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+                    <div class="lg:col-span-5 flex flex-col items-start">
+                        <div class="inline-flex items-center gap-3 px-4 py-2 rounded-xl bg-seven-primary/20 text-seven-primary font-extrabold tracking-wider text-sm mb-4">
+                            <i data-lucide="navigation" class="w-5 h-5"></i>
+                            <span>NOSSO NORTE:</span>
+                        </div>
+                        <h2 class="text-2xl sm:text-3xl font-bold text-white leading-tight">
+                            Qual o principal objetivo que deseja alcançar com a V4 Company?
+                        </h2>
+                    </div>
+
+                    <div class="lg:col-span-7">
+                        <div class="bg-seven-primary/10 border-l-4 border-seven-primary rounded-2xl p-6 sm:p-8 flex items-start gap-5">
+                            <div class="hidden sm:flex w-12 h-12 shrink-0 rounded-xl bg-seven-primary text-seven-secondary items-center justify-center">
+                                <i data-lucide="target" class="w-6 h-6"></i>
+                            </div>
+                            <p class="text-lg sm:text-xl lg:text-2xl font-medium text-gray-100 leading-relaxed">
+                                Definir o posicionamento para captar novos clientes industriais, estudando quais nichos podemos explorar e organizar o processo comercial para atendelos.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- =====================================================
+         SESSÃO 4: 2ª SEMANA - PESQUISA DE MERCADO & POSICIONAMENTO
+         Fundo: Cinza Claro Neutro (#F3F5F8)
+         ===================================================== -->
+    <section class="fold-section w-full py-8 lg:py-10 bg-[#F3F5F8]">
+        <div class="max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 reveal">
+            <!-- Cabeçalho da Sessão -->
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6 lg:mb-8 border-b border-gray-300 pb-4">
+                <div class="flex items-center gap-4">
+                    <div class="w-12 h-12 rounded-2xl bg-seven-secondary text-seven-primary flex items-center justify-center shrink-0 shadow-md">
+                        <i data-lucide="pie-chart" class="w-6 h-6"></i>
+                    </div>
+                    <h2 class="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-seven-secondary">
+                        2ª semana - Pesquisa de Mercado &amp; Posicionamento
+                    </h2>
+                </div>
+            </div>
+
+            <!-- Cards em Largura Total -->
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-8 mb-6 lg:mb-8">
+                
+                <!-- Card Fato 1 -->
+                <div class="bg-white rounded-3xl p-6 sm:p-8 shadow-sm border border-gray-200 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-start justify-between gap-4 mb-4">
+                            <h3 class="text-xl sm:text-2xl font-extrabold text-seven-secondary">
+                                Fato 1: Dependência de um único setor
+                            </h3>
+                            <div class="w-11 h-11 rounded-xl bg-seven-primary/10 text-seven-primary flex items-center justify-center shrink-0">
+                                <i data-lucide="alert-triangle" class="w-6 h-6"></i>
+                            </div>
+                        </div>
+
+                        <p class="text-base sm:text-lg text-gray-700 leading-relaxed mb-6">
+                            99% do faturamento em duas rodas e ~50% do parque ocioso, sem cliente novo.
+                        </p>
+                    </div>
+
+                    <div class="bg-seven-secondary text-white rounded-2xl p-5 border-l-4 border-seven-primary">
+                        <div class="flex items-center gap-2 text-seven-primary font-extrabold text-xs tracking-widest uppercase mb-1.5">
+                            <i data-lucide="check-circle-2" class="w-4 h-4"></i>
+                            <span>PLANO DE AÇÃO</span>
+                        </div>
+                        <p class="text-base sm:text-lg font-semibold leading-snug">
+                            Concentrar toda a aquisição nova em extintores (fabricante, revenda, recarga)
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Card Fato 2 -->
+                <div class="bg-white rounded-3xl p-6 sm:p-8 shadow-sm border border-gray-200 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-start justify-between gap-4 mb-4">
+                            <h3 class="text-xl sm:text-2xl font-extrabold text-seven-secondary">
+                                Fato 2: Espaço competitivo sem dono no fabricante
+                            </h3>
+                            <div class="w-11 h-11 rounded-xl bg-seven-primary/10 text-seven-primary flex items-center justify-center shrink-0">
+                                <i data-lucide="crown" class="w-6 h-6"></i>
+                            </div>
+                        </div>
+
+                        <p class="text-base sm:text-lg text-gray-700 leading-relaxed mb-6">
+                            TAG e El Sol anunciam para revenda e recarga; ninguém fala com fabricante.
+                        </p>
+                    </div>
+
+                    <div class="bg-seven-secondary text-white rounded-2xl p-5 border-l-4 border-seven-primary">
+                        <div class="flex items-center gap-2 text-seven-primary font-extrabold text-xs tracking-widest uppercase mb-1.5">
+                            <i data-lucide="check-circle-2" class="w-4 h-4"></i>
+                            <span>PLANO DE AÇÃO</span>
+                        </div>
+                        <p class="text-base sm:text-lg font-semibold leading-snug">
+                            Ocupar o território primeiro com prospecção e inbound marketing
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Botão abrindo na MESMA ABA (_self) -->
+            <div class="flex justify-center">
+                <a 
+                    href="https://orssoluan.github.io/sevencorp/pesquisa.html" 
+                    target="_self"
+                    class="inline-flex items-center gap-3 px-8 py-3.5 rounded-2xl bg-seven-primary hover:bg-seven-primaryDark text-white font-bold text-base sm:text-lg shadow-lg shadow-seven-primary/25 transition-all duration-200 hover:-translate-y-0.5"
+                >
+                    <span>Clique para acessar o material</span>
+                    <i data-lucide="arrow-right" class="w-5 h-5"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- =====================================================
+         SESSÃO 5: 3ª SEMANA - DIAGNÓSTICO MARKETING
+         Fundo: Branco (#FFFFFF)
+         ===================================================== -->
+    <section class="fold-section w-full py-8 lg:py-10 bg-white">
+        <div class="max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 reveal">
+            <!-- Cabeçalho da Sessão -->
+            <div class="flex items-center gap-4 mb-6 lg:mb-8 border-b border-gray-200 pb-4">
+                <div class="w-12 h-12 rounded-2xl bg-seven-primary text-white flex items-center justify-center shrink-0 shadow-md">
+                    <i data-lucide="bar-chart-3" class="w-6 h-6"></i>
+                </div>
+                <h2 class="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-seven-secondary">
+                    3ª semana - Diagnóstico Marketing
+                </h2>
+            </div>
+
+            <!-- Grid de 4 Planos de Ação em Largura Total -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-5 lg:gap-6 mb-6 lg:mb-8">
+                <!-- Item 1 -->
+                <div class="group bg-gray-50 hover:bg-seven-secondary hover:text-white transition-all duration-300 rounded-3xl p-6 border border-gray-200 flex items-start gap-5 shadow-sm">
+                    <div class="w-12 h-12 rounded-2xl bg-seven-primary/15 group-hover:bg-seven-primary text-seven-primary group-hover:text-seven-secondary flex items-center justify-center shrink-0 transition-colors">
+                        <i data-lucide="globe" class="w-6 h-6"></i>
+                    </div>
+                    <p class="text-base sm:text-lg font-medium leading-relaxed">
+                        Plano de Ação: Publicar a LP de extintores com HTTPS, GTM, Pixel e evento "catálogo baixado", integrada ao Scale 4 por webhook, antes de 12/01.
+                    </p>
+                </div>
+
+                <!-- Item 2 -->
+                <div class="group bg-gray-50 hover:bg-seven-secondary hover:text-white transition-all duration-300 rounded-3xl p-6 border border-gray-200 flex items-start gap-5 shadow-sm">
+                    <div class="w-12 h-12 rounded-2xl bg-seven-primary/15 group-hover:bg-seven-primary text-seven-primary group-hover:text-seven-secondary flex items-center justify-center shrink-0 transition-colors">
+                        <i data-lucide="file-down" class="w-6 h-6"></i>
+                    </div>
+                    <p class="text-base sm:text-lg font-medium leading-relaxed">
+                        Plano de Ação: Oferecer como isca o catálogo de extintores em PDF (placa, placa fotoluminescente, rótulo, rótulo fotoluminescente), com pedido mínimo por produto.
+                    </p>
+                </div>
+
+                <!-- Item 3 -->
+                <div class="group bg-gray-50 hover:bg-seven-secondary hover:text-white transition-all duration-300 rounded-3xl p-6 border border-gray-200 flex items-start gap-5 shadow-sm">
+                    <div class="w-12 h-12 rounded-2xl bg-seven-primary/15 group-hover:bg-seven-primary text-seven-primary group-hover:text-seven-secondary flex items-center justify-center shrink-0 transition-colors">
+                        <i data-lucide="search" class="w-6 h-6"></i>
+                    </div>
+                    <p class="text-base sm:text-lg font-medium leading-relaxed">
+                        Plano de Ação: Investir R$ 1.500/mês no Google Pesquisa em "adesivo para extintor" e "etiqueta para extintor" (90 buscas/mês cada), focando SP, PR e RJ.
+                    </p>
+                </div>
+
+                <!-- Item 4 -->
+                <div class="group bg-gray-50 hover:bg-seven-secondary hover:text-white transition-all duration-300 rounded-3xl p-6 border border-gray-200 flex items-start gap-5 shadow-sm">
+                    <div class="w-12 h-12 rounded-2xl bg-seven-primary/15 group-hover:bg-seven-primary text-seven-primary group-hover:text-seven-secondary flex items-center justify-center shrink-0 transition-colors">
+                        <i data-lucide="layers" class="w-6 h-6"></i>
+                    </div>
+                    <p class="text-base sm:text-lg font-medium leading-relaxed">
+                        Plano de Ação: Destinar R$ 1.500/mês à Meta com 4 criativos para revenda, escalando só com custo por MQL até R$ 150 por 4 semanas.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Botão abrindo na MESMA ABA (_self) -->
+            <div class="flex justify-center">
+                <a 
+                    href="https://orssoluan.github.io/sevencorp/marketing.html" 
+                    target="_self"
+                    class="inline-flex items-center gap-3 px-8 py-3.5 rounded-2xl bg-seven-primary hover:bg-seven-primaryDark text-white font-bold text-base sm:text-lg shadow-lg shadow-seven-primary/25 transition-all duration-200 hover:-translate-y-0.5"
+                >
+                    <span>Clique para acessar o material</span>
+                    <i data-lucide="arrow-right" class="w-5 h-5"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- =====================================================
+         SESSÃO 6: PLANO DE AÇÃO DA 4ª SEMANA - DIAGNÓSTICO COMERCIAL
+         Fundo: Grafite Escuro (#1A1718)
+         ===================================================== -->
+    <section class="fold-section w-full py-8 lg:py-10 bg-[#1A1718] text-white">
+        <div class="max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 reveal">
+            <!-- Cabeçalho da Sessão -->
+            <div class="flex items-center gap-4 mb-8 border-b border-white/10 pb-4">
+                <div class="w-12 h-12 rounded-2xl bg-seven-primary text-seven-secondary flex items-center justify-center shrink-0 shadow-lg">
+                    <i data-lucide="handshake" class="w-6 h-6"></i>
+                </div>
+                <h2 class="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-white">
+                    Plano de ação da 4ª semana - Diagnóstico Comercial
+                </h2>
+            </div>
+
+            <!-- Grid de 4 Cards Visuais em Largura Total -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Comercial 1 -->
+                <div class="bg-white/5 hover:bg-white/10 border border-white/10 hover:border-seven-primary rounded-3xl p-6 flex flex-col justify-between transition-all duration-300">
+                    <div>
+                        <div class="flex items-center justify-between mb-5">
+                            <div class="w-12 h-12 rounded-2xl bg-seven-primary/20 text-seven-primary flex items-center justify-center">
+                                <i data-lucide="phone-outgoing" class="w-6 h-6"></i>
+                            </div>
+                            <span class="text-2xl font-black text-seven-primary">77%</span>
+                        </div>
+                        <p class="text-base text-gray-200 leading-relaxed">
+                            Plano de Ação: Abordar a partir de 12/01 os 14 maiores fabricantes (77% dos registros Inmetro) com cadência de 8 toques em 21 dias no Scale 4.
+                        </p>
+                    </div>
+                    <div class="mt-6 w-full bg-white/10 h-1.5 rounded-full overflow-hidden">
+                        <div class="bg-seven-primary h-full w-[77%] rounded-full"></div>
+                    </div>
+                </div>
+
+                <!-- Comercial 2 -->
+                <div class="bg-white/5 hover:bg-white/10 border border-white/10 hover:border-seven-primary rounded-3xl p-6 flex flex-col justify-between transition-all duration-300">
+                    <div>
+                        <div class="flex items-center justify-between mb-5">
+                            <div class="w-12 h-12 rounded-2xl bg-seven-primary/20 text-seven-primary flex items-center justify-center">
+                                <i data-lucide="database-zap" class="w-6 h-6"></i>
+                            </div>
+                            <span class="text-2xl font-black text-seven-primary">12/01</span>
+                        </div>
+                        <p class="text-base text-gray-200 leading-relaxed">
+                            Plano de Ação: Contratar Lemitti ou Econodata até 12/01 para enriquecer as listas do Inmetro com contato do comprador e WhatsApp, pagando só pelo dado novo.
+                        </p>
+                    </div>
+                    <div class="mt-6 w-full bg-white/10 h-1.5 rounded-full overflow-hidden">
+                        <div class="bg-seven-primary h-full w-full rounded-full"></div>
+                    </div>
+                </div>
+
+                <!-- Comercial 3 -->
+                <div class="bg-white/5 hover:bg-white/10 border border-white/10 hover:border-seven-primary rounded-3xl p-6 flex flex-col justify-between transition-all duration-300">
+                    <div>
+                        <div class="flex items-center justify-between mb-5">
+                            <div class="w-12 h-12 rounded-2xl bg-seven-primary/20 text-seven-primary flex items-center justify-center">
+                                <i data-lucide="timer" class="w-6 h-6"></i>
+                            </div>
+                            <span class="text-2xl font-black text-seven-primary">5 min</span>
+                        </div>
+                        <p class="text-base text-gray-200 leading-relaxed">
+                            Plano de Ação: Definir o Thierry como SDR e dono do pipeline de extintores, com primeira resposta em até 5 minutos em horário comercial e substituto definido.
+                        </p>
+                    </div>
+                    <div class="mt-6 w-full bg-white/10 h-1.5 rounded-full overflow-hidden">
+                        <div class="bg-seven-primary h-full w-full rounded-full"></div>
+                    </div>
+                </div>
+
+                <!-- Comercial 4 -->
+                <div class="bg-white/5 hover:bg-white/10 border border-white/10 hover:border-seven-primary rounded-3xl p-6 flex flex-col justify-between transition-all duration-300">
+                    <div>
+                        <div class="flex items-center justify-between mb-5">
+                            <div class="w-12 h-12 rounded-2xl bg-seven-primary/20 text-seven-primary flex items-center justify-center">
+                                <i data-lucide="flame" class="w-6 h-6"></i>
+                            </div>
+                            <span class="text-2xl font-black text-seven-primary">900</span>
+                        </div>
+                        <p class="text-base text-gray-200 leading-relaxed">
+                            Plano de Ação: Prospectar os expositores da Fire Show 2026 (900 marcas) como base de ABM, já que a próxima edição só acontece em outubro de 2028.
+                        </p>
+                    </div>
+                    <div class="mt-6 w-full bg-white/10 h-1.5 rounded-full overflow-hidden">
+                        <div class="bg-seven-primary h-full w-full rounded-full"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- =====================================================
+         SESSÃO 7: ARTEFATOS PARA EXECUÇÃO (BLOCO DE 6 CONTÊINERES)
+         Fundo: Cinza Claro Neutro (#F3F5F8)
+         ===================================================== -->
+    <section class="fold-section w-full py-6 lg:py-8 bg-[#F3F5F8]">
+        <div class="max-w-[1400px] w-full mx-auto px-4 sm:px-6 lg:px-8 reveal">
+            <!-- Cabeçalho da Sessão -->
+            <div class="flex items-center gap-3.5 mb-5 lg:mb-6 border-b border-gray-300 pb-3">
+                <div class="w-11 h-11 rounded-xl bg-seven-secondary text-seven-primary flex items-center justify-center shrink-0 shadow-md">
+                    <i data-lucide="package-check" class="w-6 h-6"></i>
+                </div>
+                <h2 class="text-2xl sm:text-3xl font-extrabold text-seven-secondary">
+                    Artefatos para execução:
+                </h2>
+            </div>
+
+            <!-- Bloco de 6 Contêineres com imagem quadrada (1:1) sem cortes e enquadrado em 1 dobra -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 xl:gap-5">
+                
+                <!-- Contêiner 1: Manual de Identidade Visual -->
+                <div class="bg-white rounded-2xl p-3.5 sm:p-4 shadow-sm border border-gray-200 flex flex-col sm:flex-row items-stretch gap-3.5 sm:gap-4 transition-all duration-300 hover:shadow-lg">
+                    <div 
+                        class="w-full sm:w-40 lg:w-36 xl:w-[clamp(155px,21vh,205px)] aspect-square shrink-0 rounded-xl bg-gray-50 border border-gray-200 overflow-hidden cursor-zoom-in group relative flex items-center justify-center"
+                        onclick="openImageLightbox('https://i.imgur.com/0Gkyz7V.png', 'Manual de Identidade Visual')"
+                    >
+                        <img 
+                            src="https://i.imgur.com/0Gkyz7V.png" 
+                            alt="Manual de Identidade Visual" 
+                            referrerpolicy="no-referrer"
+                            class="w-full h-full object-contain transition-transform duration-300 group-hover:scale-105"
+                            onerror="if(!this.dataset.jpg){this.dataset.jpg='1';this.src='https://i.imgur.com/0Gkyz7V.jpg';}else{this.src='https://placehold.co/600x600/231F20/00AEEF?text=Manual+de+Identidade+Visual';}"
+                        >
+                        <div class="absolute bottom-2 right-2 w-7 h-7 rounded-lg bg-seven-secondary/75 text-white opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center pointer-events-none">
+                            <i data-lucide="zoom-in" class="w-4 h-4"></i>
+                        </div>
+                    </div>
+                    <div class="flex-1 min-w-0 flex flex-col justify-between py-0.5">
+                        <div>
+                            <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-seven-primary/15 text-seven-primary text-[10px] xl:text-[11px] font-bold uppercase tracking-normal leading-tight mb-2.5">
+                                <i data-lucide="building-2" class="w-3 h-3 shrink-0"></i>
+                                <span>Responsabilidade de agência</span>
+                            </span>
+                            <h3 class="text-base xl:text-lg font-extrabold text-seven-secondary leading-snug">
+                                Manual de Identidade Visual
+                            </h3>
+                        </div>
+                        <a 
+                            href="https://drive.google.com/file/d/10TOCg6VDfDphzd3MBCJUQ0NYLkjZtd1f/view" 
+                            target="_blank" 
+                            rel="noopener noreferrer"
+                            class="mt-3 w-full inline-flex items-center justify-center gap-2 px-3.5 py-2.5 rounded-xl bg-seven-secondary hover:bg-seven-primary text-white font-bold text-xs sm:text-sm transition-colors"
+                        >
+                            <i data-lucide="download" class="w-4 h-4 shrink-0"></i>
+                            <span>Baixar o material</span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Contêiner 2: Criativos para anúncio -->
+                <div class="bg-white rounded-2xl p-3.5 sm:p-4 shadow-sm border border-gray-200 flex flex-col sm:flex-row items-stretch gap-3.5 sm:gap-4 transition-all duration-300 hover:shadow-lg">
+                    <div 
+                        class="w-full sm:w-40 lg:w-36 xl:w-[clamp(155px,21vh,205px)] aspect-square shrink-0 rounded-xl bg-gray-50 border border-gray-200 overflow-hidden cursor-zoom-in group relative flex items-center justify-center"
+                        onclick="openImageLightbox('https://i.imgur.com/kB2QNv6.png', 'Criativos para anúncio')"
+                    >
+                        <img 
+                            src="https://i.imgur.com/kB2QNv6.png" 
+                            alt="Criativos para anúncio" 
+                            referrerpolicy="no-referrer"
+                            class="w-full h-full object-contain transition-transform duration-300 group-hover:scale-105"
+                            onerror="if(!this.dataset.jpg){this.dataset.jpg='1';this.src='https://i.imgur.com/kB2QNv6.jpg';}else{this.src='https://placehold.co/600x600/231F20/00AEEF?text=Criativos+para+Anuncio';}"
+                        >
+                        <div class="absolute bottom-2 right-2 w-7 h-7 rounded-lg bg-seven-secondary/75 text-white opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center pointer-events-none">
+                            <i data-lucide="zoom-in" class="w-4 h-4"></i>
+                        </div>
+                    </div>
+                    <div class="flex-1 min-w-0 flex flex-col justify-between py-0.5">
+                        <div>
+                            <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-seven-primary/15 text-seven-primary text-[10px] xl:text-[11px] font-bold uppercase tracking-normal leading-tight mb-2.5">
+                                <i data-lucide="building-2" class="w-3 h-3 shrink-0"></i>
+                                <span>Responsabilidade de agência</span>
+                            </span>
+                            <h3 class="text-base xl:text-lg font-extrabold text-seven-secondary leading-snug">
+                                Criativos para anúncio
+                            </h3>
+                        </div>
+                        <a 
+                            href="https://drive.google.com/drive/folders/1OuTksqDopDe7joVKdX4ZcFBK-0dnQaEM" 
+                            target="_blank" 
+                            rel="noopener noreferrer"
+                            class="mt-3 w-full inline-flex items-center justify-center gap-2 px-3.5 py-2.5 rounded-xl bg-seven-secondary hover:bg-seven-primary text-white font-bold text-xs sm:text-sm transition-colors"
+                        >
+                            <i data-lucide="download" class="w-4 h-4 shrink-0"></i>
+                            <span>Baixar o material</span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Contêiner 3: Landing Page -->
+                <div class="bg-white rounded-2xl p-3.5 sm:p-4 shadow-sm border border-gray-200 flex flex-col sm:flex-row items-stretch gap-3.5 sm:gap-4 transition-all duration-300 hover:shadow-lg">
+                    <div 
+                        class="w-full sm:w-40 lg:w-36 xl:w-[clamp(155px,21vh,205px)] aspect-square shrink-0 rounded-xl bg-gray-50 border border-gray-200 overflow-hidden cursor-zoom-in group relative flex items-center justify-center"
+                        onclick="openImageLightbox('https://i.imgur.com/00Mxnos.png', 'Landing Page')"
+                    >
+                        <img 
+                            src="https://i.imgur.com/00Mxnos.png" 
+                            alt="Landing Page" 
+                            referrerpolicy="no-referrer"
+                            class="w-full h-full object-contain transition-transform duration-300 group-hover:scale-105"
+                            onerror="if(!this.dataset.jpg){this.dataset.jpg='1';this.src='https://i.imgur.com/00Mxnos.jpg';}else{this.src='https://placehold.co/600x600/231F20/00AEEF?text=Landing+Page';}"
+                        >
+                        <div class="absolute bottom-2 right-2 w-7 h-7 rounded-lg bg-seven-secondary/75 text-white opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center pointer-events-none">
+                            <i data-lucide="zoom-in" class="w-4 h-4"></i>
+                        </div>
+                    </div>
+                    <div class="flex-1 min-w-0 flex flex-col justify-between py-0.5">
+                        <div>
+                            <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-seven-primary/15 text-seven-primary text-[10px] xl:text-[11px] font-bold uppercase tracking-normal leading-tight mb-2.5">
+                                <i data-lucide="building-2" class="w-3 h-3 shrink-0"></i>
+                                <span>Responsabilidade de agência</span>
+                            </span>
+                            <h3 class="text-base xl:text-lg font-extrabold text-seven-secondary leading-snug">
+                                Landing Page
+                            </h3>
+                        </div>
+                        <a 
+                            href="https://sevencorp.netlify.app/" 
+                            target="_blank" 
+                            rel="noopener noreferrer"
+                            class="mt-3 w-full inline-flex items-center justify-center gap-2 px-3.5 py-2.5 rounded-xl bg-seven-secondary hover:bg-seven-primary text-white font-bold text-xs sm:text-sm transition-colors"
+                        >
+                            <i data-lucide="download" class="w-4 h-4 shrink-0"></i>
+                            <span>Baixar o material</span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Contêiner 4: Banco de copy para anúncios -->
+                <div class="bg-white rounded-2xl p-3.5 sm:p-4 shadow-sm border border-gray-200 flex flex-col sm:flex-row items-stretch gap-3.5 sm:gap-4 transition-all duration-300 hover:shadow-lg">
+                    <div 
+                        class="w-full sm:w-40 lg:w-36 xl:w-[clamp(155px,21vh,205px)] aspect-square shrink-0 rounded-xl bg-gray-50 border border-gray-200 overflow-hidden cursor-zoom-in group relative flex items-center justify-center"
+                        onclick="openImageLightbox('https://i.imgur.com/LW8QzIU.png', 'Banco de copy para anúncios')"
+                    >
+                        <img 
+                            src="https://i.imgur.com/LW8QzIU.png" 
+                            alt="Banco de copy para anúncios" 
+                            referrerpolicy="no-referrer"
+                            class="w-full h-full object-contain transition-transform duration-300 group-hover:scale-105"
+                            onerror="if(!this.dataset.jpg){this.dataset.jpg='1';this.src='https://i.imgur.com/LW8QzIU.jpg';}else{this.src='https://placehold.co/600x600/231F20/00AEEF?text=Banco+de+Copy';}"
+                        >
+                        <div class="absolute bottom-2 right-2 w-7 h-7 rounded-lg bg-seven-secondary/75 text-white opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center pointer-events-none">
+                            <i data-lucide="zoom-in" class="w-4 h-4"></i>
+                        </div>
+                    </div>
+                    <div class="flex-1 min-w-0 flex flex-col justify-between py-0.5">
+                        <div>
+                            <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-seven-primary/15 text-seven-primary text-[10px] xl:text-[11px] font-bold uppercase tracking-normal leading-tight mb-2.5">
+                                <i data-lucide="building-2" class="w-3 h-3 shrink-0"></i>
+                                <span>Responsabilidade de agência</span>
+                            </span>
+                            <h3 class="text-base xl:text-lg font-extrabold text-seven-secondary leading-snug">
+                                Banco de copy para anúncios
+                            </h3>
+                        </div>
+                        <a 
+                            href="https://drive.google.com/file/d/18YkCb4pC7bU5VoRzubONZtMv5C6LvVys/view" 
+                            target="_blank" 
+                            rel="noopener noreferrer"
+                            class="mt-3 w-full inline-flex items-center justify-center gap-2 px-3.5 py-2.5 rounded-xl bg-seven-primary hover:bg-seven-primaryDark text-white font-bold text-xs sm:text-sm shadow-md transition-colors"
+                        >
+                            <i data-lucide="download" class="w-4 h-4 shrink-0"></i>
+                            <span>Baixar o material</span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Contêiner 5: Roadmap -->
+                <div class="bg-white rounded-2xl p-3.5 sm:p-4 shadow-sm border border-gray-200 flex flex-col sm:flex-row items-stretch gap-3.5 sm:gap-4 transition-all duration-300 hover:shadow-lg">
+                    <div 
+                        class="w-full sm:w-40 lg:w-36 xl:w-[clamp(155px,21vh,205px)] aspect-square shrink-0 rounded-xl bg-gray-50 border border-gray-200 overflow-hidden cursor-zoom-in group relative flex items-center justify-center"
+                        onclick="openImageLightbox('https://i.imgur.com/PJMulqw.png', 'Roadmap')"
+                    >
+                        <img 
+                            src="https://i.imgur.com/PJMulqw.png" 
+                            alt="Roadmap" 
+                            referrerpolicy="no-referrer"
+                            class="w-full h-full object-contain transition-transform duration-300 group-hover:scale-105"
+                            onerror="if(!this.dataset.jpg){this.dataset.jpg='1';this.src='https://i.imgur.com/PJMulqw.jpg';}else{this.src='https://placehold.co/600x600/231F20/00AEEF?text=Roadmap';}"
+                        >
+                        <div class="absolute bottom-2 right-2 w-7 h-7 rounded-lg bg-seven-secondary/75 text-white opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center pointer-events-none">
+                            <i data-lucide="zoom-in" class="w-4 h-4"></i>
+                        </div>
+                    </div>
+                    <div class="flex-1 min-w-0 flex flex-col justify-between py-0.5">
+                        <div>
+                            <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-seven-primary/15 text-seven-primary text-[10px] xl:text-[11px] font-bold uppercase tracking-normal leading-tight mb-2.5">
+                                <i data-lucide="building-2" class="w-3 h-3 shrink-0"></i>
+                                <span>Responsabilidade de agência</span>
+                            </span>
+                            <h3 class="text-base xl:text-lg font-extrabold text-seven-secondary leading-snug">
+                                Roadmap
+                            </h3>
+                        </div>
+                        <div class="mt-3 flex justify-end">
+                            <button 
+                                type="button"
+                                onclick="openImageLightbox('https://i.imgur.com/PJMulqw.png', 'Roadmap')"
+                                aria-label="Ampliar Roadmap"
+                                class="w-10 h-10 rounded-xl bg-gray-100 hover:bg-seven-primary hover:text-white text-seven-secondary inline-flex items-center justify-center transition-colors"
+                            >
+                                <i data-lucide="maximize-2" class="w-4 h-4"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Contêiner 6: Playbook comercial (Responsabilidade da Seven) -->
+                <div class="bg-white rounded-2xl p-3.5 sm:p-4 shadow-md border-2 border-seven-secondary flex flex-col sm:flex-row items-stretch gap-3.5 sm:gap-4 transition-all duration-300 hover:shadow-xl">
+                    <div 
+                        class="w-full sm:w-40 lg:w-36 xl:w-[clamp(155px,21vh,205px)] aspect-square shrink-0 rounded-xl bg-gray-50 border border-gray-200 overflow-hidden cursor-zoom-in group relative flex items-center justify-center"
+                        onclick="openImageLightbox('https://i.imgur.com/8AsMR03.png', 'Playbook comercial')"
+                    >
+                        <img 
+                            src="https://i.imgur.com/8AsMR03.png" 
+                            alt="Playbook comercial" 
+                            referrerpolicy="no-referrer"
+                            class="w-full h-full object-contain transition-transform duration-300 group-hover:scale-105"
+                            onerror="if(!this.dataset.jpg){this.dataset.jpg='1';this.src='https://i.imgur.com/8AsMR03.jpg';}else{this.src='https://placehold.co/600x600/231F20/00AEEF?text=Playbook+Comercial';}"
+                        >
+                        <div class="absolute bottom-2 right-2 w-7 h-7 rounded-lg bg-seven-secondary/75 text-white opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center pointer-events-none">
+                            <i data-lucide="zoom-in" class="w-4 h-4"></i>
+                        </div>
+                    </div>
+                    <div class="flex-1 min-w-0 flex flex-col justify-between py-0.5">
+                        <div>
+                            <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-seven-secondary text-seven-primary text-[10px] xl:text-[11px] font-bold uppercase tracking-normal leading-tight mb-2.5">
+                                <i data-lucide="users" class="w-3 h-3 shrink-0"></i>
+                                <span>Responsabilidade da Seven</span>
+                            </span>
+                            <h3 class="text-base xl:text-lg font-extrabold text-seven-secondary leading-snug">
+                                Playbook comercial
+                            </h3>
+                        </div>
+                        <a 
+                            href="Seven Corp - Implementacao CRM e Playbook Comercial.pdf" 
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            class="mt-3 w-full inline-flex items-center justify-center gap-2 px-3.5 py-2.5 rounded-xl bg-seven-secondary hover:bg-seven-primary text-white font-bold text-xs sm:text-sm transition-colors"
+                        >
+                            <i data-lucide="download" class="w-4 h-4 shrink-0"></i>
+                            <span>Baixar o material</span>
+                        </a>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- =====================================================
+         SESSÃO 8: FORECAST / PROJEÇÃO
+         Fundo: Branco (#FFFFFF)
+         ===================================================== -->
+    <section class="fold-section w-full py-6 lg:py-8 bg-white">
+        <div class="max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 reveal">
+            <!-- Cabeçalho da Sessão -->
+            <div class="flex items-center justify-center gap-3.5 mb-5">
+                <div class="w-11 h-11 rounded-xl bg-seven-primary/15 text-seven-primary flex items-center justify-center shrink-0">
+                    <i data-lucide="trending-up" class="w-6 h-6"></i>
+                </div>
+                <h2 class="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-seven-secondary uppercase tracking-tight">
+                    FORECAST / PROJEÇÃO
+                </h2>
+            </div>
+
+            <!-- Imagem do Forecast ajustada para caber inteira na dobra -->
+            <div 
+                class="max-w-5xl mx-auto rounded-2xl overflow-hidden border border-gray-200 shadow-xl bg-gray-50 mb-5 cursor-zoom-in flex justify-center"
+                onclick="openImageLightbox('https://i.imgur.com/hSWMVk9.png', 'FORECAST / PROJEÇÃO')"
+            >
+                <img 
+                    src="https://i.imgur.com/hSWMVk9.png" 
+                    alt="FORECAST / PROJEÇÃO" 
+                    referrerpolicy="no-referrer"
+                    class="max-h-[52vh] lg:max-h-[56vh] w-auto max-w-full block object-contain"
+                    onerror="if(!this.dataset.jpg){this.dataset.jpg='1';this.src='https://i.imgur.com/hSWMVk9.jpg';}else{this.src='https://placehold.co/1200x650/231F20/00AEEF?text=FORECAST+%2F+PROJECAO';}"
+                >
+            </div>
+
+            <!-- Botão para a Planilha -->
+            <div class="flex justify-center">
+                <a 
+                    href="https://docs.google.com/spreadsheets/d/1mCmiAZV3bWLn1lWVfGfkFi_YoqAAXW6IN5NgHy3Dtiw/edit?gid=0#gid=0" 
+                    target="_blank" 
+                    rel="noopener noreferrer"
+                    class="inline-flex items-center gap-3 px-8 py-3.5 rounded-2xl bg-seven-primary hover:bg-seven-primaryDark text-white font-bold text-base sm:text-lg shadow-lg shadow-seven-primary/25 transition-all duration-200 hover:-translate-y-0.5"
+                >
+                    <i data-lucide="table-2" class="w-5 h-5"></i>
+                    <span>Clique para acessar o material</span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- =====================================================
+         SESSÃO 9: CALENDÁRIO ESTRATÉGICO PARA OS PRÓXIMOS 6 MESES (GANTT)
+         Fundo: Cinza Médio Neutro (#EAEEEF)
+         ===================================================== -->
+    <section class="fold-section w-full py-4 lg:py-6 bg-[#EAEEEF]">
+        <div class="max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 reveal">
+            <!-- Cabeçalho da Sessão -->
+            <div class="flex items-center justify-center gap-3.5 mb-4 text-center">
+                <div class="w-11 h-11 rounded-xl bg-seven-secondary text-seven-primary flex items-center justify-center shrink-0 shadow-md">
+                    <i data-lucide="calendar-range" class="w-6 h-6"></i>
+                </div>
+                <h2 class="text-xl sm:text-3xl font-extrabold text-seven-secondary">
+                    Calendário Estratégico para os próximos 6 meses
+                </h2>
+            </div>
+
+            <!-- Contêiner do Gráfico de Gantt -->
+            <div class="bg-white p-3 sm:p-5 rounded-2xl shadow-xl border border-gray-200">
+                <div class="gantt-wrapper">
+                    <div class="gantt-chart">
+                        <div class="gantt-header topic">Ação / Tópico</div>
+                        <div class="gantt-header">Janeiro<br><small>2027</small></div>
+                        <div class="gantt-header">Fevereiro<br><small>2027</small></div>
+                        <div class="gantt-header">Março<br><small>2027</small></div>
+                        <div class="gantt-header">Abril<br><small>2027</small></div>
+                        <div class="gantt-header">Maio<br><small>2027</small></div>
+                        <div class="gantt-header">Junho<br><small>2027</small></div>
+
+                        <!-- Mês 1: Janeiro 2027 -->
+                        <div class="gantt-cell topic-cell highlight-contratar">
+                            <span>Contrato Lemitti ou Econodata</span>
+                            <span class="badge-contratar">A contratar</span>
+                        </div>
+                        <div class="gantt-cell"><div class="gantt-bar bar-contratar" onclick="openModal('Contrato Lemitti ou Econodata (A contratar)', 'Ferramenta Lemitti contratada em janeiro, porque as listas de fabricantes e revendas trazem CNPJ e razão social, mas não o contato de quem compra. A execução será feita através da escolha entre Lemitti e Econodata e do plano pelo volume das ondas 1 a 3, com pagamento só pelo dado novo.', 'Janeiro 2027')"></div></div>
+                        <div class="gantt-cell"></div><div class="gantt-cell"></div><div class="gantt-cell"></div><div class="gantt-cell"></div><div class="gantt-cell"></div>
+
+                        <div class="gantt-cell topic-cell">Catálogo de extintores</div>
+                        <div class="gantt-cell"><div class="gantt-bar" onclick="openModal('Catálogo de extintores', 'Catálogo de extintores em PDF em janeiro, porque é a oferta da landing page e o material que acompanha cada abordagem da prospecção. A execução será feita através da lista completa de produtos e do pedido mínimo de cada um, montados no layout do mockup com placa de sinalização, placa fotoluminescente, rótulo de extintor e rótulo fotoluminescente, materiais e o caminho do primeiro pedido.', 'Janeiro 2027')"></div></div>
+                        <div class="gantt-cell"></div><div class="gantt-cell"></div><div class="gantt-cell"></div><div class="gantt-cell"></div><div class="gantt-cell"></div>
+
+                        <div class="gantt-cell topic-cell">Lista enriquecida Lemitti</div>
+                        <div class="gantt-cell"><div class="gantt-bar" onclick="openModal('Lista enriquecida Lemitti', 'Lista de prospecção da onda 1 em janeiro, porque a Seven não tem base de contas novas e a prospecção depende de contato qualificado. A execução será feita através da lista do Inmetro com os 14 maiores fabricantes de extintor, enriquecida na Lemitti ou na Econodata, do filtro de crédito com consulta de protesto e Serasa e da subida no Scale 4 com tipo de comprador, onda e fonte.', 'Janeiro 2027')"></div></div>
+                        <div class="gantt-cell"></div><div class="gantt-cell"></div><div class="gantt-cell"></div><div class="gantt-cell"></div><div class="gantt-cell"></div>
+
+                        <div class="gantt-cell topic-cell">Scale 4 operando</div>
+                        <div class="gantt-cell"><div class="gantt-bar" onclick="openModal('Scale 4 operando', 'Implantação do CRM Scale 4 em janeiro, porque a Seven não tem processo comercial via sistema. A execução será feita através do documento de implantação: prazo de resposta por nota, mapa de objeções, roteiro SPIN, painel da reunião de segunda e treinamento do time comercial na semana de 12/01.', 'Janeiro 2027')"></div></div>
+                        <div class="gantt-cell"></div><div class="gantt-cell"></div><div class="gantt-cell"></div><div class="gantt-cell"></div><div class="gantt-cell"></div>
+
+                        <div class="gantt-cell topic-cell highlight-contratar">
+                            <span>Configuração de mídia</span>
+                            <span class="badge-contratar">A contratar</span>
+                        </div>
+                        <div class="gantt-cell"><div class="gantt-bar bar-contratar" onclick="openModal('Configuração de mídia (A contratar)', 'Gestão de mídia paga em janeiro, para colocar a Seven no ar pela primeira vez, já que não existe conta de anúncios na Meta. A execução será feita através da criação do Gerenciador de Negócios e da conta de anúncios, da LP de extintores com Pixel, GTM e evento de catálogo baixado, dos 4 criativos de revenda e do Banco de Copy v3. Verificação: campanhas ativas desde 12/01 registrando catálogo baixado.', 'Janeiro 2027')"></div></div>
+                        <div class="gantt-cell"></div><div class="gantt-cell"></div><div class="gantt-cell"></div><div class="gantt-cell"></div><div class="gantt-cell"></div>
+
+                        <div class="gantt-cell topic-cell">Prospecção onda 1</div>
+                        <div class="gantt-cell"><div class="gantt-bar" onclick="openModal('Prospecção onda 1', 'Time comercial da Seven em janeiro, abordando os 14 maiores fabricantes de extintor, que concentram 77% dos registros no Inmetro. A execução será feita através da cadência de 8 toques em 21 dias no Scale 4, do kit de prova com pedido mínimo, vídeo da linha e amostras e de uma agenda fixa da diretoria para visitas.', 'Janeiro 2027')"></div></div>
+                        <div class="gantt-cell"></div><div class="gantt-cell"></div><div class="gantt-cell"></div><div class="gantt-cell"></div><div class="gantt-cell"></div>
+
+                        <div class="gantt-cell topic-cell highlight-contratar">
+                            <span>Profissional de Sales Enablement</span>
+                            <span class="badge-contratar">A contratar</span>
+                        </div>
+                        <div class="gantt-cell"><div class="gantt-bar bar-contratar" onclick="openModal('Profissional de Sales Enablement (A contratar)', 'Profissional de Sales Enablement a partir de janeiro, para apoiar o time comercial na prospecção e na leitura do funil, já que a Seven não tem processo comercial de cliente novo. A execução será feita através do acompanhamento da cadência no Scale 4, dos roteiros de abordagem e de objeções, do treinamento do time e da reunião semanal de funil com taxas por etapa e motivo de perda.', 'Janeiro 2027')"></div></div>
+                        <div class="gantt-cell"></div><div class="gantt-cell"></div><div class="gantt-cell"></div><div class="gantt-cell"></div><div class="gantt-cell"></div>
+
+                        <!-- Mês 2: Fevereiro 2027 -->
+                        <div class="gantt-cell topic-cell">Revisão do funil</div>
+                        <div class="gantt-cell"></div>
+                        <div class="gantt-cell"><div class="gantt-bar" onclick="openModal('Revisão do funil', 'Revisão do funil com a diretoria comercial na primeira quinzena de fevereiro, porque todas as taxas do forecast são estimativas sem histórico.', 'Fevereiro 2027')"></div></div>
+                        <div class="gantt-cell"></div><div class="gantt-cell"></div><div class="gantt-cell"></div><div class="gantt-cell"></div>
+
+                        <div class="gantt-cell topic-cell">Prospecção ondas 2-3</div>
+                        <div class="gantt-cell"></div>
+                        <div class="gantt-cell"><div class="gantt-bar" onclick="openModal('Prospecção ondas 2-3', 'Time comercial da Seven em fevereiro, ampliando a prospecção depois da onda 1 para não depender só da mídia. A execução será feita através das listas dos 28 demais fabricantes do Inmetro e das 699 revendas acima de R$ 360 mil por ano em SP, PR, MG e RJ, mais os expositores da Fire Show, enriquecidas na Lemitti ou na Econodata e trabalhadas na cadência do Scale 4.', 'Fevereiro 2027')"></div></div>
+                        <div class="gantt-cell"></div><div class="gantt-cell"></div><div class="gantt-cell"></div><div class="gantt-cell"></div>
+
+                        <div class="gantt-cell topic-cell">Reativação da base</div>
+                        <div class="gantt-cell"></div>
+                        <div class="gantt-cell"><div class="gantt-bar" onclick="openModal('Reativação da base', 'Funil 3 do Scale 4 em fevereiro, para buscar receita mais rápida que a de conta nova entre clientes que pararam de comprar. A execução será feita através do relatório do ERP carregado no Funil 3, da régua de reativação para clientes parados há 90 dias ou mais e de contato individual pelo WhatsApp comercial, priorizando quem já comprou fora de duas rodas.', 'Fevereiro 2027')"></div></div>
+                        <div class="gantt-cell"></div><div class="gantt-cell"></div><div class="gantt-cell"></div><div class="gantt-cell"></div>
+
+                        <!-- Mês 3: Março 2027 -->
+                        <div class="gantt-cell topic-cell">Otimizar campanhas</div>
+                        <div class="gantt-cell"></div><div class="gantt-cell"></div>
+                        <div class="gantt-cell"><div class="gantt-bar" onclick="openModal('Otimizar campanhas', 'Gestão de mídia paga em março, para baixar o custo por lead depois da fase de aprendizado, quando o custo previsto ainda é alto.', 'Março 2027')"></div></div>
+                        <div class="gantt-cell"></div><div class="gantt-cell"></div><div class="gantt-cell"></div>
+
+                        <!-- Mês 4: Abril 2027 -->
+                        <div class="gantt-cell topic-cell">Revisão de metas</div>
+                        <div class="gantt-cell"></div><div class="gantt-cell"></div><div class="gantt-cell"></div>
+                        <div class="gantt-cell"><div class="gantt-bar" onclick="openModal('Revisão de metas', 'Revisão de metas com a diretoria em abril, para decidir a verba com dado e não com premissa. A execução será feita através da leitura de custo por lead, custo por MQL e taxa de lead para MQL no Scale 4 e nos gerenciadores de anúncio, aplicando o critério do forecast: a verba da Meta só sobe se o custo por MQL ficar até R$ 150 por 4 semanas.', 'Abril 2027')"></div></div>
+                        <div class="gantt-cell"></div><div class="gantt-cell"></div>
+
+                        <!-- Mês 6: Junho 2027 -->
+                        <div class="gantt-cell topic-cell">Avaliar segunda vertical</div>
+                        <div class="gantt-cell"></div><div class="gantt-cell"></div><div class="gantt-cell"></div><div class="gantt-cell"></div><div class="gantt-cell"></div>
+                        <div class="gantt-cell"><div class="gantt-bar" onclick="openModal('Avaliar segunda vertical', 'Estudo da segunda vertical em junho, para reduzir a dependência de duas rodas. A execução será feita através da avaliação do estudo de novos nichos entregue durante a consultoria.', 'Junho 2027')"></div></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- =====================================================
+         SESSÃO 10: GRAVAÇÕES, APRESENTAÇÕES E MATERIAIS GRÁFICOS
+         Fundo: Branco (#FFFFFF)
+         ===================================================== -->
+    <section class="fold-section w-full py-10 bg-white">
+        <div class="max-w-5xl w-full mx-auto px-4 sm:px-6 lg:px-8 reveal">
+            <div class="bg-gray-50 border border-gray-200 rounded-3xl p-8 sm:p-12 flex flex-col md:flex-row items-center justify-between gap-8 shadow-sm">
+                <div class="flex items-center gap-5 text-center md:text-left flex-col md:flex-row">
+                    <div class="w-16 h-16 rounded-2xl bg-seven-primary/15 text-seven-primary flex items-center justify-center shrink-0">
+                        <i data-lucide="folder-open" class="w-8 h-8"></i>
+                    </div>
+                    <h2 class="text-xl sm:text-2xl font-extrabold text-seven-secondary leading-snug">
+                        Acesse aqui as gravações, apresentações e materiais gráficos desta consultoria:
+                    </h2>
+                </div>
+
+                <a 
+                    href="https://drive.google.com/drive/folders/1LbM8F7HmxXiu62Ai592h_ZDG2nLpDRD0" 
+                    target="_blank" 
+                    rel="noopener noreferrer"
+                    class="shrink-0 inline-flex items-center gap-3 px-8 py-4 rounded-2xl bg-seven-primary hover:bg-seven-primaryDark text-white font-bold text-base sm:text-lg shadow-lg shadow-seven-primary/25 transition-all duration-200 hover:-translate-y-0.5"
+                >
+                    <span>Clique para acessar</span>
+                    <i data-lucide="external-link" class="w-5 h-5"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- =====================================================
+         SESSÃO 11: AGRADECIMENTO FINAL
+         Fundo: Secundária Escura (#231F20)
+         ===================================================== -->
+    <section class="w-full py-24 lg:py-28 bg-seven-secondary text-white relative overflow-hidden">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10 reveal">
+            <div class="inline-flex items-center justify-center w-16 h-16 rounded-2xl bg-seven-primary/20 text-seven-primary mb-6">
+                <i data-lucide="sparkles" class="w-8 h-8"></i>
+            </div>
+            <h2 class="text-2xl sm:text-4xl lg:text-5xl font-black tracking-tight leading-tight">
+                <span class="block text-seven-primary mb-2">OBRIGADO POR</span>
+                <span class="block text-white">ABRIR AS PORTAS PARA A V4 COMPANY</span>
+            </h2>
+        </div>
+    </section>
+
+    <!-- =====================================================
+         RODAPÉ COM FUNDO VERMELHO #E50914 E ASSINATURA V4
+         ===================================================== -->
+    <footer class="w-full bg-[#E50914] text-white py-8 px-4">
+        <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-center gap-4">
+            <span class="text-base sm:text-lg font-semibold tracking-wide">Produzido por:</span>
+            <img 
+                src="https://i.imgur.com/SU08Zb0.png" 
+                alt="V4 Silva Anchieta & Co" 
+                referrerpolicy="no-referrer"
+                class="h-8 sm:h-10 w-auto object-contain"
+                onerror="if(!this.dataset.jpg){this.dataset.jpg='1';this.src='https://i.imgur.com/SU08Zb0.jpg';}else{this.src='https://placehold.co/180x50/E50914/FFFFFF?text=V4+COMPANY';}"
+            >
+        </div>
+    </footer>
+
+    <!-- =====================================================
+         MODAL DO GRÁFICO DE GANTT
+         ===================================================== -->
+    <div class="modal-overlay" id="actionModal" onclick="closeModal(event)">
+        <div class="modal-content" onclick="event.stopPropagation()">
+            <button 
+                type="button"
+                class="absolute top-4 right-5 text-3xl text-gray-400 hover:text-seven-primary transition-colors leading-none" 
+                onclick="forceCloseModal()"
+                aria-label="Fechar"
+            >&times;</button>
+            <h2 class="text-xl sm:text-2xl font-extrabold text-seven-secondary mb-4 pr-8 border-b-2 border-seven-primary inline-block pb-1" id="modalTitle">
+                Título da Ação
+            </h2>
+            <div class="text-gray-700 leading-relaxed text-base sm:text-lg mt-2" id="modalDesc">
+                Descrição da ação...
+            </div>
+            <div class="mt-6 pt-4 border-t border-gray-200 text-sm sm:text-base text-seven-secondary font-bold" id="modalMeta">
+                Período:
+            </div>
+        </div>
+    </div>
+
+    <!-- =====================================================
+         MODAL LIGHTBOX PARA AMPLIAR IMAGENS
+         ===================================================== -->
+    <div class="modal-overlay" id="imageLightbox" onclick="closeImageLightbox(event)">
+        <div class="relative max-w-6xl w-full flex flex-col items-center justify-center" onclick="event.stopPropagation()">
+            <button 
+                type="button"
+                class="mb-3 self-end bg-white/15 hover:bg-seven-primary text-white rounded-full w-10 h-10 flex items-center justify-center text-2xl transition-colors"
+                onclick="forceCloseImageLightbox()"
+                aria-label="Fechar imagem"
+            >&times;</button>
+            <img id="lightboxImg" src="" alt="" referrerpolicy="no-referrer" class="max-h-[82vh] w-auto max-w-full rounded-2xl shadow-2xl bg-white">
+        </div>
+    </div>
+
+    <!-- =====================================================
+         AVISO SUAVE PARA BOTÕES COM URL A DEFINIR (Sem uso de alert)
+         ===================================================== -->
+    <div id="pendingToast" class="fixed bottom-6 right-6 z-50 pointer-events-none opacity-0 translate-y-4 transition-all duration-300 bg-seven-secondary text-white border border-seven-primary px-5 py-3.5 rounded-2xl shadow-2xl flex items-center gap-3">
+        <i data-lucide="info" class="w-5 h-5 text-seven-primary"></i>
+        <span class="text-sm font-semibold">URL a definir</span>
+    </div>
+
+    <!-- =====================================================
+         SCRIPTS: ÍCONES, ANIMAÇÃO DE REDE DO HERO, GANTT E ANIMAÇÕES
+         ===================================================== -->
+    <script>
+        /* 1. Inicializa os ícones Lucide */
+        lucide.createIcons();
+
+        /* 2. Animação de Rede (Partículas) no fundo da Headline */
+        (function initHeroNetwork() {
+            const coresDasBolinhas = ['#00AEEF'];
+            const corDasLinhas = '#00AEEF';
+
+            const heroSection = document.getElementById('hero-section');
+            const canvas = document.getElementById('hero-canvas');
+            const ctx = canvas.getContext('2d');
+            let width, height;
+            let particles = [];
+
+            function resize() {
+                width = canvas.width = heroSection.clientWidth;
+                height = canvas.height = heroSection.clientHeight;
+            }
+
+            class Particle {
+                constructor() {
+                    this.x = Math.random() * width;
+                    this.y = Math.random() * height;
+                    this.vx = (Math.random() - 0.5) * 1.5;
+                    this.vy = (Math.random() - 0.5) * 1.5;
+                    this.size = Math.random() * 3 + 1;
+                    this.color = coresDasBolinhas[Math.floor(Math.random() * coresDasBolinhas.length)];
+                    this.alpha = Math.random() * 0.5 + 0.1;
+                }
+
+                update() {
+                    this.x += this.vx;
+                    this.y += this.vy;
+
+                    if (this.x < 0 || this.x > width) this.vx *= -1;
+                    if (this.y < 0 || this.y > height) this.vy *= -1;
+                }
+
+                draw() {
+                    ctx.beginPath();
+                    ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                    ctx.fillStyle = this.color;
+                    ctx.globalAlpha = this.alpha;
+                    ctx.fill();
+                }
+            }
+
+            function init() {
+                particles = [];
+                const particleCount = width > 768 ? 150 : 60;
+                for (let i = 0; i < particleCount; i++) {
+                    particles.push(new Particle());
+                }
+            }
+
+            function animate() {
+                ctx.clearRect(0, 0, width, height);
+
+                particles.forEach((p, index) => {
+                    p.update();
+                    p.draw();
+
+                    for (let j = index + 1; j < particles.length; j++) {
+                        const p2 = particles[j];
+                        const dx = p.x - p2.x;
+                        const dy = p.y - p2.y;
+                        const distance = Math.sqrt(dx * dx + dy * dy);
+
+                        if (distance < 150) {
+                            ctx.beginPath();
+                            ctx.strokeStyle = corDasLinhas;
+                            ctx.globalAlpha = 1 - (distance / 150);
+                            ctx.lineWidth = 0.5;
+                            ctx.moveTo(p.x, p.y);
+                            ctx.lineTo(p2.x, p2.y);
+                            ctx.stroke();
+                        }
+                    }
+                });
+
+                requestAnimationFrame(animate);
+            }
+
+            window.addEventListener('resize', () => {
+                resize();
+                init();
+            });
+
+            window.addEventListener('load', () => {
+                resize();
+                init();
+                animate();
+            });
+        })();
+
+        /* 3. Controle do Modal do Gráfico de Gantt */
+        const modal = document.getElementById('actionModal');
+        const modalTitle = document.getElementById('modalTitle');
+        const modalDesc = document.getElementById('modalDesc');
+        const modalMeta = document.getElementById('modalMeta');
+
+        function openModal(title, description, period) {
+            modalTitle.textContent = title;
+            modalDesc.textContent = description;
+            modalMeta.textContent = 'Período estimado: ' + period;
+            modal.style.display = 'flex';
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeModal(event) {
+            if (event.target === modal) {
+                forceCloseModal();
+            }
+        }
+
+        function forceCloseModal() {
+            modal.style.display = 'none';
+            document.body.style.overflow = 'auto';
+        }
+
+        /* 4. Controle do Lightbox de Imagens */
+        const imageLightbox = document.getElementById('imageLightbox');
+        const lightboxImg = document.getElementById('lightboxImg');
+
+        function openImageLightbox(src, alt) {
+            lightboxImg.src = src;
+            lightboxImg.alt = alt || '';
+            imageLightbox.style.display = 'flex';
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeImageLightbox(event) {
+            if (event.target === imageLightbox) {
+                forceCloseImageLightbox();
+            }
+        }
+
+        function forceCloseImageLightbox() {
+            imageLightbox.style.display = 'none';
+            document.body.style.overflow = 'auto';
+        }
+
+        /* Fecha modais ao pressionar ESC */
+        document.addEventListener('keydown', function(event) {
+            if (event.key === 'Escape') {
+                forceCloseModal();
+                forceCloseImageLightbox();
+            }
+        });
+
+        /* 5. Feedback visual para botões com "URL a definir" */
+        let toastTimer = null;
+        function showPendingUrlToast() {
+            const toast = document.getElementById('pendingToast');
+            toast.classList.remove('opacity-0', 'translate-y-4');
+            toast.classList.add('opacity-100', 'translate-y-0');
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                toast.classList.remove('opacity-100', 'translate-y-0');
+                toast.classList.add('opacity-0', 'translate-y-4');
+            }, 2500);
+        }
+
+        /* 6. Observador de rolagem para dinamismo visual */
+        const revealElements = document.querySelectorAll('.reveal');
+        const revealObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        }, { threshold: 0.08 });
+
+        revealElements.forEach(el => revealObserver.observe(el));
+    </script>
+</body>
+</html>
